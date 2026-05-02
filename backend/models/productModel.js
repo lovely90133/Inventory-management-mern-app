@@ -24,14 +24,14 @@ const productSchema = mongoose.Schema(
       trim: true,
     },
     quantity: {
-      type: String,
+      type: Number,
       required: [true, "Please add a quantity"],
-      trim: true,
+      min: [0, "Quantity cannot be negative"],
     },
     price: {
-      type: String,
+      type: Number,
       required: [true, "Please add a price"],
-      trim: true,
+      min: [0, "Price cannot be negative"],
     },
     description: {
       type: String,
